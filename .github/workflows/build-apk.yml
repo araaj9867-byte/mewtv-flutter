@@ -35,6 +35,8 @@ jobs:
         run: |
           flutter create --platforms=android,ios,web --org com.mewtv --project-name mewtv_flutter .
           rm -f test/widget_test.dart
+          # Upgrade AGP 8.1.0 -> 8.2.2 so androidx.webkit:1.14.0 builds cleanly
+          sed -i 's/8\.1\.0/8.2.2/g' android/settings.gradle* 2>/dev/null || true
           # Patch AndroidManifest.xml with INTERNET and REQUEST_INSTALL_PACKAGES
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"\/>\n    <application/' "$MANIFEST"
