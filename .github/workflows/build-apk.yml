@@ -24,7 +24,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.4'
+          flutter-version: '3.29.3'
           channel: 'stable'
           cache: true
 
@@ -35,9 +35,10 @@ jobs:
         run: |
           flutter create --platforms=android,ios,web --org com.mewtv --project-name mewtv_flutter .
           rm -f test/widget_test.dart
-          # Upgrade Gradle wrapper to 8.5 and AGP to 8.2.2 (compatible with Java 17 & androidx.webkit 1.14.0)
+          # Upgrade Gradle wrapper to 8.5, AGP to 8.2.2, and disable Jetifier (prevents bcprov-jdk18on class v65 crash)
           sed -i 's|gradle-.*-all\.zip|gradle-8.5-all.zip|g' android/gradle/wrapper/gradle-wrapper.properties
           sed -i 's/8\.1\.0/8.2.2/g' android/settings.gradle* 2>/dev/null || true
+          sed -i 's/android\.enableJetifier=true/android.enableJetifier=false/g' android/gradle.properties
           # Patch AndroidManifest.xml with INTERNET and REQUEST_INSTALL_PACKAGES
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"\/>\n    <application/' "$MANIFEST"
