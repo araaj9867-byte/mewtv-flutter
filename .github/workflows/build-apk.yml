@@ -34,6 +34,7 @@ jobs:
       - name: Generate Android / iOS / Web scaffolding
         run: |
           flutter create --platforms=android,ios,web --org com.mewtv --project-name mewtv_flutter .
+          rm -f test/widget_test.dart
           # Patch AndroidManifest.xml with INTERNET and REQUEST_INSTALL_PACKAGES
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"\/>\n    <application/' "$MANIFEST"
