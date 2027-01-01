@@ -150,7 +150,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         crossAxisCount: cols,
                         crossAxisSpacing: 10,
                         mainAxisSpacing: 14,
-                        childAspectRatio: 0.52,
+                        childAspectRatio: 0.67,
                       ),
                       itemCount: items.length,
                       itemBuilder: (_, i) => PosterCard(item: items[i], width: cardW),

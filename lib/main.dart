@@ -8,6 +8,7 @@ import 'services/library_store.dart';
 import 'services/mode_store.dart';
 import 'theme.dart';
 import 'widgets/app_header.dart';
+import 'widgets/gliding_bottom_bar.dart';
 import 'widgets/update_prompt.dart';
 
 Future<void> main() async {
@@ -69,25 +70,16 @@ class _RootShellState extends State<RootShell> {
               const UpdateOverlay(),
             ],
           ),
-          bottomNavigationBar: Container(
-            decoration: const BoxDecoration(
-              color: MewColors.bg,
-              border: Border(top: BorderSide(color: MewColors.border)),
-            ),
-            child: NavigationBar(
-              height: 62,
-              backgroundColor: MewColors.bg,
-              indicatorColor: const Color(0x1AFFFFFF),
-              selectedIndex: _index,
-              onDestinationSelected: (i) => setState(() => _index = i),
-              destinations: [
-                NavigationDestination(icon: const Icon(Icons.movie_outlined), selectedIcon: const Icon(Icons.movie), label: isAnime ? 'Anime' : 'Home'),
-                NavigationDestination(icon: const Icon(Icons.live_tv_outlined), selectedIcon: const Icon(Icons.live_tv), label: isAnime ? 'Manga' : 'Series'),
-                const NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'Explore'),
-                NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month), label: isAnime ? 'Schedule' : 'Releases'),
-                const NavigationDestination(icon: Icon(Icons.video_library_outlined), selectedIcon: Icon(Icons.video_library), label: 'Library'),
-              ],
-            ),
+          bottomNavigationBar: GlidingBottomBar(
+            currentIndex: _index,
+            onTap: (i) => setState(() => _index = i),
+            items: [
+              MewTabItem(icon: Icons.movie_outlined, activeIcon: Icons.movie, label: isAnime ? 'Anime' : 'Home'),
+              MewTabItem(icon: Icons.live_tv_outlined, activeIcon: Icons.live_tv, label: isAnime ? 'Manga' : 'Series'),
+              const MewTabItem(icon: Icons.explore_outlined, activeIcon: Icons.explore, label: 'Explore'),
+              MewTabItem(icon: Icons.calendar_month_outlined, activeIcon: Icons.calendar_month, label: isAnime ? 'Schedule' : 'Releases'),
+              const MewTabItem(icon: Icons.video_library_outlined, activeIcon: Icons.video_library, label: 'Library'),
+            ],
           ),
         );
       },

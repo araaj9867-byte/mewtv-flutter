@@ -4,6 +4,7 @@ import '../services/api_service.dart';
 import '../services/mode_store.dart';
 import '../screens/detail_screen.dart';
 import '../theme.dart';
+import 'wordmark.dart';
 
 class AppHeader extends StatelessWidget {
   final VoidCallback? onLogoTap;
@@ -22,11 +23,11 @@ class AppHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final compact = MediaQuery.of(context).size.width < 400;
+    final compact = MediaQuery.of(context).size.width < 410;
     return SafeArea(
       bottom: false,
       child: Container(
-        height: 56,
+        height: 58,
         padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 16),
         color: MewColors.bg,
         child: Row(
@@ -36,25 +37,14 @@ class AppHeader extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: compact ? 26 : 30,
-                    height: compact ? 26 : 30,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(Icons.play_arrow_rounded, color: Colors.black, size: compact ? 18 : 20),
+                  Image.asset(
+                    'assets/images/splash-icon.png',
+                    width: compact ? 24 : 30,
+                    height: compact ? 24 : 30,
+                    fit: BoxFit.contain,
                   ),
-                  SizedBox(width: compact ? 6 : 8),
-                  Text(
-                    'MewTV',
-                    style: TextStyle(
-                      fontSize: compact ? 17 : 20,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.5,
-                      color: Colors.white,
-                    ),
-                  ),
+                  SizedBox(width: compact ? 6 : 9),
+                  MewWordmark(size: compact ? 16 : 20),
                 ],
               ),
             ),
@@ -83,12 +73,12 @@ class AppHeader extends StatelessWidget {
             GestureDetector(
               onTap: () => _openRandom(context),
               child: Container(
-                width: compact ? 36 : 40,
-                height: compact ? 36 : 40,
+                width: compact ? 36 : 42,
+                height: compact ? 36 : 42,
                 decoration: BoxDecoration(
                   color: const Color(0x08FFFFFF),
-                  borderRadius: BorderRadius.circular(11),
-                  border: Border.all(color: MewColors.border),
+                  borderRadius: BorderRadius.circular(compact ? 10 : 12),
+                  border: Border.all(color: MewColors.borderStrong.withValues(alpha: 0.14)),
                 ),
                 child: Icon(Icons.shuffle_rounded, size: compact ? 17 : 19, color: Colors.white),
               ),

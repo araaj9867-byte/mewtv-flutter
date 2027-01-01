@@ -277,7 +277,7 @@ class _DetailScreenState extends State<DetailScreen> {
                         const Text('More Like This', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Colors.white)),
                         const SizedBox(height: 12),
                         SizedBox(
-                          height: 240,
+                          height: 194,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: detail.similar.length,

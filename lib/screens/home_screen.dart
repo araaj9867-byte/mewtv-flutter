@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.only(bottom: 100),
             children: [
               if (data.hero.isNotEmpty) _buildHero(context, data.hero),
-              if (data.trending.isNotEmpty) _buildRow(HomeRow(key: 'trend', title: 'Trending Today', subtitle: 'Most watched right now', items: data.trending)),
+              if (data.trending.isNotEmpty) _buildRankedRow('Trending Today', 'Most watched right now', data.trending),
               ...data.rows.map(_buildRow),
             ],
           ),
@@ -196,6 +196,34 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildRankedRow(String title, String subtitle, List<MediaItem> items) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 22, 16, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Colors.white)),
+              Text(subtitle, style: const TextStyle(fontSize: 12, color: MewColors.muted)),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 202,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: items.length > 10 ? 10 : items.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (_, i) => RankedCard(item: items[i], rank: i + 1),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildRow(HomeRow row) {
     if (row.items.isEmpty) return const SizedBox.shrink();
     return Column(
@@ -212,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         SizedBox(
-          height: row.landscape ? 156 : 252,
+          height: row.landscape ? 156 : 210,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
