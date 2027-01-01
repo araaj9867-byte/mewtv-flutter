@@ -105,7 +105,10 @@ class _WatchScreenState extends State<WatchScreen> {
       ),
       body: Column(
         children: [
-          playerBox,
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: size.height * 0.65),
+            child: Center(child: playerBox),
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.all(16),
