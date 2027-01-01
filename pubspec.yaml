@@ -1,7 +1,7 @@
 name: mewtv_flutter
 description: MewTV - Movies, TV Series & Anime streaming app (Android, iOS, Web).
 publish_to: 'none'
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

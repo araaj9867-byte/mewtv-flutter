@@ -45,9 +45,13 @@ class _ReleasesScheduleScreenState extends State<ReleasesScheduleScreen> {
       final now = DateTime.now();
       final day = DateTime(now.year, now.month, now.day).add(Duration(days: _dayIdx));
       final from = day.millisecondsSinceEpoch ~/ 1000;
-      setState(() => _airFuture = AnimeService.fetchAiring(from - 1, from + 86400));
+      setState(() {
+        _airFuture = AnimeService.fetchAiring(from - 1, from + 86400);
+      });
     } else {
-      setState(() => _relFuture = TmdbService.fetchReleases(_kind));
+      setState(() {
+        _relFuture = TmdbService.fetchReleases(_kind);
+      });
     }
   }
 

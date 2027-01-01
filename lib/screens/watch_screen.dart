@@ -76,7 +76,8 @@ class _WatchScreenState extends State<WatchScreen> {
   Widget build(BuildContext context) {
     final isAnime = ModeStore.mode.value == AppMode.anime;
     final isTv = widget.item.contentType == 'tv' || isAnime;
-    final landscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final size = MediaQuery.of(context).size;
+    final landscape = !kIsWeb && size.width > size.height;
 
     final playerBox = AspectRatio(
       aspectRatio: 16 / 9,

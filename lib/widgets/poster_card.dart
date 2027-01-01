@@ -160,7 +160,7 @@ class RankedCard extends StatelessWidget {
                         ),
                       ),
                       Positioned(
-                        left: 14,
+                        left: rank >= 10 ? 28 : 16,
                         right: 8,
                         bottom: 9,
                         child: Text(
