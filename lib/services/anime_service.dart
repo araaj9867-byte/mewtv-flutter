@@ -96,13 +96,14 @@ class AnimeService {
   static MediaItem _mapAl(Map<String, dynamic> m) {
     final t = (m['title'] as Map?) ?? const {};
     final cover = (m['coverImage'] as Map?) ?? const {};
+    final isManga = m['type'] == 'MANGA';
     return MediaItem(
       id: '${m['id']}',
       slug: '${m['id']}',
       title: '${t['english'] ?? t['romaji'] ?? t['native'] ?? 'Untitled'}',
       posterUrl: (cover['extraLarge'] ?? cover['large']) as String?,
       backdropUrl: m['bannerImage'] as String?,
-      contentType: m['format'] == 'MOVIE' ? 'movie' : 'tv',
+      contentType: isManga ? 'manga' : (m['format'] == 'MOVIE' ? 'movie' : 'tv'),
       releaseYear: ((m['startDate'] as Map?)?['year'] as num?)?.toInt(),
       rating: ((m['averageScore'] as num?)?.toDouble() ?? 0) / 10.0,
       genres: ((m['genres'] as List?) ?? const []).map((e) => '$e').toList(),
@@ -128,6 +129,24 @@ class AnimeService {
       'manhwa': pick('manhwa'),
       'top': pick('top'),
     };
+  }
+
+  static Future<Map<String, dynamic>> fetchMangaDetail(int id) async {
+    final d = await _gql(
+      '''query (\$id: Int) {
+        Media(id: \$id, type: MANGA) {
+          $_mediaFields
+          description(asHtml: false)
+          volumes
+          status
+          recommendations(perPage: 10, sort: RATING_DESC) {
+            nodes { mediaRecommendation { $_mediaFields } }
+          }
+        }
+      }''',
+      {'id': id},
+    );
+    return (d['Media'] as Map<String, dynamic>?) ?? const {};
   }
 
   static Future<List<AiringItem>> fetchAiring(int fromSec, int toSec) async {

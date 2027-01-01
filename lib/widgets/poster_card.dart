@@ -2,7 +2,15 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../models/media.dart';
 import '../screens/detail_screen.dart';
+import '../screens/manga_detail_screen.dart';
 import '../theme.dart';
+
+void _openItem(BuildContext context, MediaItem item) {
+  final page = item.contentType == 'manga'
+      ? MangaDetailScreen(id: item.id, preview: item)
+      : DetailScreen(slugOrId: item.routeKey, preview: item);
+  Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+}
 
 /// 2:3 poster with title + meta inside the artwork (matches MewTV PosterInfoCard).
 class PosterCard extends StatelessWidget {
@@ -20,7 +28,7 @@ class PosterCard extends StatelessWidget {
     ].join('  ·  ');
 
     return GestureDetector(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailScreen(slugOrId: item.routeKey, preview: item))),
+      onTap: () => _openItem(context, item),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: Container(
@@ -110,7 +118,7 @@ class RankedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = width * 1.48;
     return GestureDetector(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailScreen(slugOrId: item.routeKey, preview: item))),
+      onTap: () => _openItem(context, item),
       child: SizedBox(
         width: width + 22,
         height: h,
@@ -218,7 +226,7 @@ class LandscapeCard extends StatelessWidget {
     final h = width * 9 / 16;
     final img = item.backdropUrl ?? item.posterUrl;
     return GestureDetector(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailScreen(slugOrId: item.routeKey, preview: item))),
+      onTap: () => _openItem(context, item),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: Container(

@@ -6,6 +6,7 @@ import '../services/api_service.dart';
 import '../services/library_store.dart';
 import '../services/mode_store.dart';
 import '../theme.dart';
+import '../widgets/web_player_stub.dart' if (dart.library.html) '../widgets/web_player_web.dart';
 
 class WatchScreen extends StatefulWidget {
   final MediaItem item;
@@ -81,7 +82,9 @@ class _WatchScreenState extends State<WatchScreen> {
       aspectRatio: 16 / 9,
       child: Container(
         color: Colors.black,
-        child: _webCtrl != null ? WebViewWidget(controller: _webCtrl!) : const Center(child: CircularProgressIndicator(color: Colors.white)),
+        child: kIsWeb
+            ? buildWebIframe(_url)
+            : (_webCtrl != null ? WebViewWidget(controller: _webCtrl!) : const Center(child: CircularProgressIndicator(color: Colors.white))),
       ),
     );
 

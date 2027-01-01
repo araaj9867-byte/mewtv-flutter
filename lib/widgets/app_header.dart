@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../services/mode_store.dart';
+import '../screens/account_screen.dart';
 import '../screens/detail_screen.dart';
 import '../theme.dart';
 import 'wordmark.dart';
@@ -73,14 +74,28 @@ class AppHeader extends StatelessWidget {
             GestureDetector(
               onTap: () => _openRandom(context),
               child: Container(
-                width: compact ? 36 : 42,
-                height: compact ? 36 : 42,
+                width: compact ? 36 : 40,
+                height: compact ? 36 : 40,
                 decoration: BoxDecoration(
                   color: const Color(0x08FFFFFF),
                   borderRadius: BorderRadius.circular(compact ? 10 : 12),
                   border: Border.all(color: MewColors.borderStrong.withValues(alpha: 0.14)),
                 ),
                 child: Icon(Icons.shuffle_rounded, size: compact ? 17 : 19, color: Colors.white),
+              ),
+            ),
+            SizedBox(width: compact ? 5 : 8),
+            GestureDetector(
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AccountScreen())),
+              child: Container(
+                width: compact ? 36 : 40,
+                height: compact ? 36 : 40,
+                decoration: BoxDecoration(
+                  color: const Color(0x08FFFFFF),
+                  borderRadius: BorderRadius.circular(compact ? 10 : 12),
+                  border: Border.all(color: MewColors.borderStrong.withValues(alpha: 0.14)),
+                ),
+                child: Icon(Icons.person_outline_rounded, size: compact ? 18 : 20, color: Colors.white),
               ),
             ),
           ],
